@@ -1,5 +1,4 @@
-UART pinout:
-
+### UART pinout
 =========== PORTS ===========
 
         TX RX GND VCC
@@ -7,14 +6,9 @@ UART pinout:
 ============ LEDS ===========
 
 
-GPIO:
-
-0 - Data LED - Green
-
-1 - Power LED - Green
-
-2 - Data LED - Red
-
-3 - MDC
-
-4 - MDIO
+### GPIO
+* 0 - Data LED - Green
+* 1 - Power LED - Green
+* 2 - Data LED - Red
+* 3 - MDC
+* 4 - MDIO
