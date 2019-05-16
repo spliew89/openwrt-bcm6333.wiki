@@ -6,14 +6,21 @@ And so I spent a few weeks of reading, coding and flashing until the I could suc
 
 Though the BCM6333 was designed for the DSL era and couldn't keep up with modern 1Gbps home internet, it still has its utility using the OpenWRT OS, like how RPi's are the rage among multi-GHz computers.
 
-What's working:
-IPv4 - IPv6 is currently useless for my ISP, thus not installed.
-BCM5325E switch with VLAN ID >15 - Just don't specify VLAN ID's with the same lower 4 bits.
-SPI flash read/write
 
-What's not working:
-DSL core - No complete implementation
-Wifi - No SDIO driver and documentation for the bcm63xx family
+### What's working
+* IPv4 - IPv6 is currently useless for my ISP, thus not installed.
+* BCM5325E switch with VLAN ID >15 - Just don't specify VLAN ID's with the same lower 4 bits.
+* SPI flash read/write
 
-Performance:
-Speedtest.net - ~16/15 Mbps down/up with PPPOE, VLAN, NAT, DNS forwarding, default OpenWRT firewall
+
+### What's not working
+* DSL core - No complete implementation
+* Wifi - No SDIO driver and documentation for the bcm63xx family
+
+
+### Performance
+With PPPOE, VLAN, NAT, DHCP, DNS forwarding, default firewall configurations
+Speedtest.net - ~16/15 Mbps down/up. Relatively close to DSL max speed considering modern kernel overhead. 
+
+### Future
+Official support in Linux kernel v4.14 with flow offload. Will probably boost speed to 20+ Mbps.
