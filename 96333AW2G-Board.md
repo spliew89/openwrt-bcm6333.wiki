@@ -6,7 +6,9 @@ UART pinout:
 
 ============ LEDS ===========
 
+
 GPIO:
+
 0 - Data LED - Green
 1 - Power LED - Green
 2 - Data LED - Red
