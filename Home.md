@@ -5,3 +5,15 @@ Basing the initial port on BCM6338 examples was a failure as it could not initia
 And so I spent a few weeks of reading, coding and flashing until the I could successfully ping the router using Ethernet. To be honest it was a bit of luck as I still don't completely understand the Linux device driver architecture and the solution seems like a hack. But hey it's working!
 
 Though the BCM6333 was designed for the DSL era and couldn't keep up with modern 1Gbps home internet, it still has its utility using the OpenWRT OS, like how RPi's are the rage among multi-GHz computers.
+
+What's working:
+IPv4 - IPv6 is currently useless for my ISP, thus not installed.
+BCM5325E switch with VLAN ID >15 - Just don't specify VLAN ID's with the same lower 4 bits.
+SPI flash read/write
+
+What's not working:
+DSL core - No complete implementation
+Wifi - No SDIO driver and documentation for the bcm63xx family
+
+Performance:
+Speedtest.net - ~16/15 Mbps down/up with PPPOE, VLAN, NAT, DNS forwarding, default OpenWRT firewall
