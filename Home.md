@@ -18,6 +18,8 @@ Though the BCM6333 was designed for the DSL era and couldn't keep up with modern
 * Wifi - No SDIO driver and documentation for the bcm63xx family
 
 
+### Possible routers to support
+* D-Link DSL-2640B T1
 ### Performance
 With PPPOE, VLAN, NAT, DHCP, DNS forwarding, default firewall configurations
 Speedtest.net - ~16/15 Mbps down/up. Relatively close to DSL max speed considering modern kernel overhead. 
