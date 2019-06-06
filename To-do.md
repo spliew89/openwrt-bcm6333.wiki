@@ -1,6 +1,6 @@
 * Configure LED through 01_leds file.
 * Add new lines for switch in DTS file.
-`&lsspi {
+```&lsspi {
        switch@0 {
                compatible = "brcm,bcm53115";
                reg = <0>;
