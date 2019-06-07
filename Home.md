@@ -16,6 +16,7 @@ Though the BCM6333 was designed for the DSL era and couldn't keep up with modern
 ### What's not working
 * DSL core - No complete implementation
 * Wifi - No SDIO driver and documentation for the bcm63xx family
+* CPU port override - BCM5325E only supports overriding MII port state, not the individual Ethernet ports.
 
 
 ### Possible routers to support
@@ -25,4 +26,4 @@ With PPPOE, VLAN, NAT, DHCP, DNS forwarding, default firewall configurations
 Speedtest.net - ~16/15 Mbps down/up. Relatively close to DSL max speed considering modern kernel overhead. 
 
 ### Future
-Official support in Linux kernel v4.14 with flow offload. Will probably boost speed to 20+ Mbps.
+Official support in Linux kernel v4.14 LTS with backported flow offload via future OpenWRT version. Will probably boost speed to 20+ Mbps.
