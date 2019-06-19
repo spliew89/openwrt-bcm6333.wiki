@@ -6,5 +6,5 @@ Because the RX/TX status is already wired, the only status to do is 'Link'. It s
 ***
 
 ### Batch processing of network packets
-This feature is introduced in kernel v4.19 but until now (20190619 - kernel v5.2 in development) the bcm63xx_enet driver (and also almost all ethernet driver in upstream kernel source) does not have it . This will have to wait until 2020 when kernel v4.19 is used in OpenWrt. Seems easy to add.
+This feature is introduced in kernel v4.19 but until now (20190619 - kernel v5.2 in development) the bcm63xx_enet driver (and also almost all ethernet driver in upstream kernel source) does not have it. This will have to wait until 2020 when kernel v4.19 is used in OpenWrt. Seems easy to add.
 [https://lwn.net/Articles/763056/](https://lwn.net/Articles/763056/)
