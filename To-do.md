@@ -2,3 +2,9 @@
 Doable but requires kmod-ledtrig-netdev kernel module which adds on what I consider bloat. WAN status can already be observed when the designated WAN port's LED is blinking fast, indicating RX/TX activity. Ethernet LED's are connected to the switch's built-in LED controller which doesn't eat CPU cycle and memory.
 
 Because the RX/TX status is already wired, the only status to do is 'Link'. It shows whether WAN connection is established, thus a simple on/off state. Installing a kernel module for this trivial function seems counter productive.
+
+***
+
+### Batch processing of network packets
+This feature is introduced in kernel v4.19 but until now (20190619 - kernel v5.2 in development) the bcm63xx_enet driver (and also almost all ethernet driver in upstream kernel source) does not have it . This will have to wait until 2020 when kernel v4.19 is used in OpenWrt. Seems easy to add.
+[https://lwn.net/Articles/763056/](https://lwn.net/Articles/763056/)
