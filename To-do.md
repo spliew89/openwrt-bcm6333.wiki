@@ -4,7 +4,11 @@ Doable but requires kmod-ledtrig-netdev kernel module which adds on what I consi
 Because the RX/TX status is already wired, the only status to do is 'Link'. It shows whether WAN connection is established, thus a simple on/off state. Installing a kernel module for this trivial function seems counter productive.
 
 ***
-
 ### Batch processing of network packets
 This feature is introduced in kernel v4.19 but until now (20190619 - kernel v5.2 in development) the bcm63xx_enet driver (and also almost all ethernet driver in upstream kernel source) does not have it. This will have to wait until 2020 when kernel v4.19 is used in OpenWrt. Seems easy to add.
 [https://lwn.net/Articles/763056/](https://lwn.net/Articles/763056/)
+
+***
+### Bulk network packet transmission
+Introduced in kernel v3.18. A bit of complexity.
+[https://lwn.net/Articles/615238/](https://lwn.net/Articles/615238/)
