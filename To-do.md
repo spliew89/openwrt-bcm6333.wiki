@@ -11,4 +11,6 @@ This feature is introduced in kernel v4.19 but until now (20190619 - kernel v5.2
 ***
 ### Bulk network packet transmission
 Introduced in kernel v3.18. A bit of complexity.
+
 [https://lwn.net/Articles/615238/](https://lwn.net/Articles/615238/)
+[http://netoptimizer.blogspot.com/2014/10/unlocked-10gbps-tx-wirespeed-smallest.html](http://netoptimizer.blogspot.com/2014/10/unlocked-10gbps-tx-wirespeed-smallest.html)
