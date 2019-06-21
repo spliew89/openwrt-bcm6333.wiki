@@ -6,11 +6,19 @@ Because the RX/TX status is already wired, the only status to do is 'Link'. It s
 ***
 ### Batch processing of network packets
 This feature is introduced in kernel v4.19 but until now (20190619 - kernel v5.2 in development) the bcm63xx_enet driver (and also almost all ethernet driver in upstream kernel source) does not have it. This will have to wait until 2020 when kernel v4.19 is used in OpenWrt. Seems easy to add.
+
 [https://lwn.net/Articles/763056/](https://lwn.net/Articles/763056/)
 
 ***
 ### Bulk network packet transmission
-Introduced in kernel v3.18. A bit of complexity.
+Introduced in kernel v3.18. A bit of complexity because hardware is involved and implementation is not uniform across different drivers.
 
 [https://lwn.net/Articles/615238/](https://lwn.net/Articles/615238/)
+
 [http://netoptimizer.blogspot.com/2014/10/unlocked-10gbps-tx-wirespeed-smallest.html](http://netoptimizer.blogspot.com/2014/10/unlocked-10gbps-tx-wirespeed-smallest.html)
+
+***
+### Change dev_kfree_skb() to dev_consume_skb_any()
+when freeing skb's transmitted successfully. May not be implemented because it is only useful for debugging. It still wraps kfree_skb() internally and has an attribute indicating the skb being consumed or not.
+
+[https://patchwork.ozlabs.org/patch/297131/](https://patchwork.ozlabs.org/patch/297131/)
