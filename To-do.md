@@ -24,5 +24,5 @@ when freeing skb's transmitted successfully. May not be implemented because it i
 [https://patchwork.ozlabs.org/patch/297131/](https://patchwork.ozlabs.org/patch/297131/)
 
 ***
-### Generic Receive Offload (GRO) / Generic Segmentation Offload (GSO) support
+### Generic Receive Offload (GRO) / Generic Segmentation Offload (GSO) support [Deprecated by netif_receive_skb_list() in v4.19]
 Main use of GRO is to merge compatible packets upon RX so as to reduce workload in routing/firewall/etc. GSO complements by splitting the packets again before TX. API: napi_gro_receive()
