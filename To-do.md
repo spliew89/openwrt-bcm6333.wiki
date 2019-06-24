@@ -11,7 +11,7 @@ This feature is introduced in kernel v4.19 but until now (20190619 - kernel v5.2
 
 ***
 ### Bulk network packet transmission
-Introduced in kernel v3.18. A bit of complexity because hardware is involved and implementation is not uniform across different drivers.
+Introduced in kernel v3.18. A bit of complexity because hardware (DMA) is involved and implementation is not uniform across different drivers. This function only activates when certain conditions are met, mainly when the TX in the kernel is swamped. For routing purpose, flow offload and RX batch processing creating higher TX pressure may trigger this.
 
 [https://lwn.net/Articles/615238/](https://lwn.net/Articles/615238/)
 
@@ -22,3 +22,7 @@ Introduced in kernel v3.18. A bit of complexity because hardware is involved and
 when freeing skb's transmitted successfully. May not be implemented because it is only useful for debugging. It still wraps kfree_skb() internally and has an attribute indicating the skb being consumed or not.
 
 [https://patchwork.ozlabs.org/patch/297131/](https://patchwork.ozlabs.org/patch/297131/)
+
+***
+### Generic Receive Offload (GRO) / Generic Segmentation Offload (GSO) support
+Main use of GRO is to merge compatible packets upon RX so as to reduce workload in routing/firewall/etc. GSO complements by splitting the packets again before TX.
