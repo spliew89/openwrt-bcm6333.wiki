@@ -26,3 +26,8 @@ when freeing skb's transmitted successfully. May not be implemented because it i
 ***
 ### Generic Receive Offload (GRO) / Generic Segmentation Offload (GSO) support [Deprecated by netif_receive_skb_list() in v4.19]
 Main use of GRO is to merge compatible packets upon RX so as to reduce workload in routing/firewall/etc. GSO complements by splitting the packets again before TX. API: napi_gro_receive()
+netif_receive_skb_list() does not add extra workload but optimizes cache access that surpasses GRO performance. There is a planned GRO optimization that uses skb list but its performance is inconclusive.
+
+***
+### Move DMA write in bcm_enet_refill_rx() main loop
+to outside of it, thereby reducing multiple DMA writes to only one.
