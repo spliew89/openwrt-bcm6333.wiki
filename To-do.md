@@ -32,3 +32,7 @@ netif_receive_skb_list() does not add extra workload but optimizes cache access 
 ***
 ### Move DMA write in bcm_enet_refill_rx() main loop
 to outside of it, thereby reducing multiple DMA writes to only one.
+
+***
+### Increase NAPI poll weight from current 16
+The increasing overhead of latest kernel code mean that softirq rate can be reduced to lessen interrupts on CPU. Weight can be increased to 32 or 64 that are common in other drivers.
