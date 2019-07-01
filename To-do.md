@@ -9,6 +9,8 @@ This feature is introduced in kernel v4.19 but until now (20190619 - kernel v5.2
 
 [https://lwn.net/Articles/763056/](https://lwn.net/Articles/763056/)
 
+Update 1 Jul 2019: Attempts to do simple batching on kernel v4.14 by looping netif_receive_skb() separately using a list failed spectacularly (kernel crash). Logically it should not. No further attempts in order to preserve flash memory life. 
+
 ***
 ### Bulk network packet transmission
 Introduced in kernel v3.18. A bit of complexity because hardware (DMA) is involved and implementation is not uniform across different drivers. This function only activates when certain conditions are met, mainly when the TX in the kernel is swamped. For routing purpose, flow offload and RX batch processing creating higher TX pressure may trigger this. API: netdev_xmit_more()
@@ -24,14 +26,18 @@ when freeing skb's transmitted successfully. May not be implemented because it i
 [https://patchwork.ozlabs.org/patch/297131/](https://patchwork.ozlabs.org/patch/297131/)
 
 ***
-### Generic Receive Offload (GRO) / Generic Segmentation Offload (GSO) support [Deprecated by netif_receive_skb_list() in v4.19]
+### Generic Receive Offload (GRO) / Generic Segmentation Offload (GSO) support [Deprecated by netif_receive_skb_list() in v4.19][BUSTED]
 Main use of GRO is to merge compatible packets upon RX so as to reduce workload in routing/firewall/etc. GSO complements by splitting the packets again before TX. API: napi_gro_receive()
 
 netif_receive_skb_list() does not add extra workload but optimizes cache access that surpasses GRO performance. There is a planned GRO optimization that uses skb list but its performance is inconclusive.
 
+Update 1 Jul 2019: Test on openwrt-master showed little to no discernible performance increase without flow offload. It performed badly with flow offload, registering increases in the low single digits. Avoid GRO in order to reap the full benefit of flow offload. It can be theorized that GRO may perform better with larger packet queue so that it can combine more packets. However larger packet queue means more memory is needed.
+
 ***
-### Move DMA write in bcm_enet_refill_rx() main loop
+### Move DMA write in bcm_enet_refill_rx() main loop [BUSTED]
 to outside of it, thereby reducing multiple DMA writes to only one.
+
+Update 1 Jul 2019: Tests on openwrt-master showed no performance increase, but in fact decreased slightly probably due to addition of some simple instructions and proved that (at least that particular) DMA write has no penalty.
 
 ***
 ### Increase NAPI poll weight from current 16
