@@ -31,7 +31,7 @@ Main use of GRO is to merge compatible packets upon RX so as to reduce workload 
 
 netif_receive_skb_list() does not add extra workload but optimizes cache access that surpasses GRO performance. There is a planned GRO optimization that uses skb list but its performance is inconclusive.
 
-Update 1 Jul 2019: Test on openwrt-master showed little to no discernible performance increase without flow offload. It performed badly with flow offload, registering increases in the low single digits. Avoid GRO in order to reap the full benefit of flow offload. It can be theorized that GRO may perform better with larger packet queue so that it can combine more packets. However larger packet queue means more memory is needed.
+Update 1 Jul 2019: Test on openwrt-master showed some performance decrease without flow offload. It performed badly with flow offload, registering increases in the low single digits. Avoid GRO at all cost to reap the full benefit of flow offload. It can be theorized that GRO may perform better with larger packet queue so that it can combine more packets. However larger packet queue means more memory is needed.
 
 ***
 ### Move DMA write in bcm_enet_refill_rx() main loop [BUSTED]
@@ -42,3 +42,9 @@ Update 1 Jul 2019: Tests on openwrt-master showed no performance increase, but i
 ***
 ### Increase NAPI poll weight from current 16
 The increasing overhead of latest kernel code mean that softirq rate can be reduced to lessen interrupts on CPU. Weight can be increased to 32 or 64 that are common in other drivers.
+
+***
+### Use build_skb()
+The function build_skb() is used to increase cache-use efficiency by delaying skb initialization until just before packet processing. Between initialization and packet processing, the skb is still hot in the cache therefore increasing cache-use efficiency. Before build_skb() is used, memory buffer is used to store packet data.
+
+[https://git.sphere.ly/varun.chitre15/thunderzap_sprout/commit/e52fcb2462ac484e6dd6e68869536609f0216938](https://git.sphere.ly/varun.chitre15/thunderzap_sprout/commit/e52fcb2462ac484e6dd6e68869536609f0216938)
