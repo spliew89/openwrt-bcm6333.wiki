@@ -1,10 +1,10 @@
-Up until recently there seemed to be no working proof of a working version of OpenWRT on the Broadcom BCM6333, even though its chipset family were (and still are) very popular in the OpenWRT community for more than a decade. Unlike its sister chipsets, there is little to no information on what differentiates the BCM6333. Luckily, it shares the same CPU ID and most of the internals with BCM6338 which was quite popular.
+Up until recently there seemed to be no working proof of a version of OpenWRT supporting the Broadcom BCM6333, even though its chipset family were (and still are) very popular in the OpenWRT community for more than a decade. Unlike its sister chipsets, there is little to no information on what differentiates the BCM6333. Luckily, it shares the same CPU ID and most of the internals with BCM6338 which was quite popular.
 
 Basing the initial port on BCM6338 examples was a failure as it could not initiate the switch. While other problem such as SPI flash read/write and switch VLAN support were solved with some detective work, the BCM6333-switch interface proved elusive. This endeavour went on and off for a few years until recently I stumbled on an FCC database for a BCM6333-based board, complete with full schematics. What luck! This was how I discovered that the SoC was connected to the switch using MDIO-GPIO and Ethernet direct connection. This is totally different from how the bcm63xx family in OpenWRT were implemented. There was no precedence for such design. Normally the bcm63xx family would connect to a switch chip using dedicated MII and MDIO buses.
 
-And so I spent a few weeks of reading, coding and flashing until the I could successfully ping the router using Ethernet. To be honest it was a bit of luck as I still don't completely understand the Linux device driver architecture and the solution seems like a hack. But hey it's working!
+And so I spent a few weeks of reading, coding and flashing until the I could successfully ping the router using Ethernet. There was a bit of luck involved as I still don't completely understand the Linux device driver architecture and the solution seems like a hack. But hey it's working!
 
-Though the BCM6333 was designed for the DSL era and couldn't keep up with modern 1Gbps home internet, it still has its utility using the OpenWRT OS, like how RPi's are the rage among multi-GHz computers.
+The BCM6333 was designed for the DSL era and couldn't keep up with modern 1Gbps fibre internet. It can perform at ~15 Mbps (~30 Mbps with flow offload in near future OpenWrt version) with IPv4 + NAT + PPPoE.
 
 
 ### What's working
@@ -26,4 +26,4 @@ With PPPOE, VLAN, NAT, DHCP, DNS forwarding, default firewall configurations
 Speedtest.net - ~16/15 Mbps down/up. Relatively close to DSL max speed considering modern kernel overhead. 
 
 ### Future
-Official support in Linux kernel v4.14 LTS with backported flow offload via future OpenWRT version. Will probably boost speed to 20+ Mbps.
+Official support in Linux kernel v4.14 LTS with backported flow offload via future OpenWRT version. Will probably boost speed to 30+ Mbps.
