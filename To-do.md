@@ -9,7 +9,7 @@ This feature is introduced in kernel v4.19 but until now (20190619 - kernel v5.2
 
 [https://lwn.net/Articles/763056/](https://lwn.net/Articles/763056/)
 
-Update 1 Jul 2019: Attempts to do simple batching on kernel v4.14 by looping netif_receive_skb() separately using a list failed spectacularly (kernel crash). Logically it should not. No further attempts in order to preserve flash memory life. 
+Update 1 Jul 2019: Attempts to do simple batching on kernel v4.14 by looping netif_receive_skb() separately using a list result in kernel crash. Logically it should not happen. No further attempts in order to preserve flash memory life. 
 
 ***
 ### Bulk network packet transmission
@@ -27,7 +27,7 @@ when freeing skb's transmitted successfully. May not be implemented because it i
 
 ***
 ### Generic Receive Offload (GRO) / Generic Segmentation Offload (GSO) support [Deprecated by netif_receive_skb_list() in v4.19][BUSTED]
-Main use of GRO is to merge compatible packets upon RX so as to reduce workload in routing/firewall/etc. GSO complements by splitting the packets again before TX. API: napi_gro_receive()
+Main use of GRO is to merge compatible packets during RX so as to reduce workload in routing/firewall/etc. GSO complements by splitting the packets again before TX. API: napi_gro_receive()
 
 netif_receive_skb_list() does not add extra workload but optimizes cache access that surpasses GRO performance. There is a planned GRO optimization that uses skb list but its performance is inconclusive.
 
