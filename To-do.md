@@ -1,5 +1,5 @@
 ### Configure WAN and Data LED's through 01_leds file
-Doable but requires kmod-ledtrig-netdev kernel module which adds on what I consider bloat. WAN status can already be observed when the designated WAN port's LED is blinking fast, indicating RX/TX activity. Ethernet LED's are connected to the switch's built-in LED controller which doesn't eat CPU cycle and memory.
+Doable but requires kmod-ledtrig-netdev kernel module which adds on what I consider bloat. WAN status can already be observed when the designated WAN port's LED is blinking fast, indicating RX/TX activity. Ethernet LED's are connected to the switch's fixed LED controller which doesn't eat CPU cycle and memory.
 
 Because the RX/TX status is already wired, the only status to do is 'Link'. It shows whether WAN connection is established, thus a simple on/off state. Installing a kernel module for this trivial function seems counter productive.
 
@@ -9,7 +9,7 @@ This feature is introduced in kernel v4.19 but until now (20190619 - kernel v5.2
 
 [https://lwn.net/Articles/763056/](https://lwn.net/Articles/763056/)
 
-Update 1 Jul 2019: Attempts to do simple batching on kernel v4.14 by looping netif_receive_skb() separately using a list result in kernel crash. Logically it should not happen. No further attempts in order to preserve flash memory life. 
+Update 1 Jul 2019: Attempts to do simple batching on kernel v4.14 by looping netif_receive_skb() separately using a list resulted in kernel crash. Logically it should not happen. No further attempts in order to preserve flash memory life. 
 
 ***
 ### Bulk network packet transmission
