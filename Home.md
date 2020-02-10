@@ -27,6 +27,6 @@ Speedtest.net - ~16/15 Mbps down/up. Relatively close to DSL max speed consideri
 **Update 20200210**: v19.07.1 can perform at ~18 Mbps down/up without PPPoE and DNS forwarding. _**>=30 Mbps with flow offloading.**_
 
 ### Future
-Update 20200210: [DONE] Official support in Linux kernel v4.14 LTS with backported flow offload via future OpenWRT version. Will probably boost speed to 30+ Mbps.
+**Update 20200210**: _**[DONE]**_ Official support in Linux kernel v4.14 LTS with backported flow offload via future OpenWRT version. Will probably boost speed to 30+ Mbps.
 
 Batch processing of network packets using netif_receive_skb_list in Linux kernel <=v4.19 LTS in the next OpenWRT version. Will probably boost speed by 25%.
