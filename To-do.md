@@ -12,12 +12,14 @@ This feature is introduced in kernel v4.19 but until now (20190619 - kernel v5.2
 Update 1 Jul 2019: Attempts to do simple batching on kernel v4.14 by looping netif_receive_skb() separately using a list resulted in kernel crash. Logically it should not happen. No further attempts in order to preserve flash memory life. 
 
 ***
-### Bulk network packet transmission
+### Bulk network packet transmission [BUSTED]
 Introduced in kernel v3.18. A bit of complexity because hardware (DMA) is involved and implementation is not uniform across different drivers. This function only activates when certain conditions are met, mainly when the TX in the kernel is swamped. For routing purpose, flow offload and RX batch processing creating higher TX pressure may trigger this. API: netdev_xmit_more()
 
 [https://lwn.net/Articles/615238/](https://lwn.net/Articles/615238/)
 
 [http://netoptimizer.blogspot.com/2014/10/unlocked-10gbps-tx-wirespeed-smallest.html](http://netoptimizer.blogspot.com/2014/10/unlocked-10gbps-tx-wirespeed-smallest.html)
+
+Update 17 Jun 2020: This requires BQL to be enabled in driver, which bcm63xx_enet isn't.
 
 ***
 ### Change dev_kfree_skb() to dev_consume_skb_any()
