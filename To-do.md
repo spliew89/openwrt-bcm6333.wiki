@@ -9,7 +9,9 @@ This feature is introduced in kernel v4.19 but until now (20190619 - kernel v5.2
 
 [https://lwn.net/Articles/763056/](https://lwn.net/Articles/763056/)
 
-Update 1 Jul 2019: Attempts to do simple batching on kernel v4.14 by looping netif_receive_skb() separately using a list resulted in kernel crash. Logically it should not happen. No further attempts in order to preserve flash memory life. 
+Update 1 Jul 2019: Attempts to do simple batching on kernel v4.14 by looping netif_receive_skb() separately using a list resulted in kernel crash. Logically it should not happen. No further attempts in order to preserve flash memory life.
+
+Update 19 Oct 2020: Using OpenWrt master branch and a BCM6328 router, I'm able to have netif_receive_skb_list work nicely, reducing RX workload. Will integrate in the next OpenWrt stable version.
 
 ***
 ### Bulk network packet transmission [BUSTED]
@@ -27,6 +29,9 @@ when freeing skb's transmitted successfully. May not be implemented because it i
 
 [https://patchwork.ozlabs.org/patch/297131/](https://patchwork.ozlabs.org/patch/297131/)
 
+### Added 19 Oct 2020: Change dev_kfree_skb() to napi_consume_skb()
+to take advantage of bulk free infrastructure. Probably can look into napi_alloc_skb for rx reclaim, not sure if fits into the function's usage description.
+
 ***
 ### Generic Receive Offload (GRO) / Generic Segmentation Offload (GSO) support [Deprecated by netif_receive_skb_list() in v4.19][BUSTED]
 Main use of GRO is to merge compatible packets during RX so as to reduce workload in routing/firewall/etc. GSO complements by splitting the packets again before TX. API: napi_gro_receive()
@@ -34,6 +39,8 @@ Main use of GRO is to merge compatible packets during RX so as to reduce workloa
 netif_receive_skb_list() does not add extra workload but optimizes cache access that surpasses GRO performance. There is a planned GRO optimization that uses skb list but its performance is inconclusive.
 
 Update 1 Jul 2019: Test on openwrt-master showed some performance decrease without flow offload. It performed badly with flow offload, registering increases in the low single digits. Avoid GRO at all cost to reap the full benefit of flow offload. It can be theorized that GRO may perform better with larger packet queue so that it can combine more packets. However larger packet queue means more memory is needed.
+
+Update 19 Oct 2020: This needs hardware checksum offload to really boost performance. GRO/GSO put substantial checksum workload on the CPU. Some OpenWrt targets have removed GRO support because this.
 
 ***
 ### Move DMA write in bcm_enet_refill_rx() main loop [BUSTED]
