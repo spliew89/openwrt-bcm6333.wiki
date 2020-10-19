@@ -1,4 +1,4 @@
-### Configure WAN and Data LED's through 01_leds file
+### Configure WAN and Data LED's through 01_leds file [NFA]
 Doable but requires kmod-ledtrig-netdev kernel module which adds on what I consider bloat. WAN status can already be observed when the designated WAN port's LED is blinking fast, indicating RX/TX activity. Ethernet LED's are connected to the switch's fixed LED controller which doesn't eat CPU cycle and memory.
 
 Because the RX/TX status is already wired, the only status to do is 'Link'. It shows whether WAN connection is established, thus a simple on/off state. Installing a kernel module for this trivial function seems counter productive.
@@ -11,7 +11,7 @@ This feature is introduced in kernel v4.19 but until now (20190619 - kernel v5.2
 
 Update 1 Jul 2019: Attempts to do simple batching on kernel v4.14 by looping netif_receive_skb() separately using a list resulted in kernel crash. Logically it should not happen. No further attempts in order to preserve flash memory life.
 
-Update 19 Oct 2020: Using OpenWrt master branch and a BCM6328 router, I'm able to have netif_receive_skb_list work nicely, reducing RX workload. Will integrate in the next OpenWrt stable version.
+Update 19 Oct 2020: Using OpenWrt-master on kernel v5.4 and a BCM6328 router, I'm able to have netif_receive_skb_list working nicely, noticeably reducing RX workload. Will integrate in the next OpenWrt stable version.
 
 ***
 ### Bulk network packet transmission [BUSTED]
@@ -24,12 +24,12 @@ Introduced in kernel v3.18. A bit of complexity because hardware (DMA) is involv
 Update 17 Jun 2020: This requires BQL to be enabled in driver, which bcm63xx_enet isn't.
 
 ***
-### Change dev_kfree_skb() to dev_consume_skb_any()
+### Change dev_kfree_skb() to dev_consume_skb_any() [NFA]
 when freeing skb's transmitted successfully. May not be implemented because it is only useful for debugging. It still wraps kfree_skb() internally and has an attribute indicating the skb being consumed or not.
 
 [https://patchwork.ozlabs.org/patch/297131/](https://patchwork.ozlabs.org/patch/297131/)
 
-### Added 19 Oct 2020: Change dev_kfree_skb() to napi_consume_skb()
+### Added 19 Oct 2020: Change dev_kfree_skb() to napi_consume_skb() in TX path
 to take advantage of bulk free infrastructure. Probably can look into napi_alloc_skb for rx reclaim, not sure if fits into the function's usage description.
 
 ***
@@ -40,7 +40,7 @@ netif_receive_skb_list() does not add extra workload but optimizes cache access 
 
 Update 1 Jul 2019: Test on openwrt-master showed some performance decrease without flow offload. It performed badly with flow offload, registering increases in the low single digits. Avoid GRO at all cost to reap the full benefit of flow offload. It can be theorized that GRO may perform better with larger packet queue so that it can combine more packets. However larger packet queue means more memory is needed.
 
-Update 19 Oct 2020: This needs hardware checksum offload to really boost performance. GRO/GSO put substantial checksum workload on the CPU. Some OpenWrt targets have removed GRO support because this.
+Update 19 Oct 2020: This needs hardware checksum offload to really boost performance. GRO/GSO put substantial checksum workload on the CPU. Some OpenWrt targets have removed GRO support because of this.
 
 ***
 ### Move DMA write in bcm_enet_refill_rx() main loop [BUSTED]
@@ -49,11 +49,15 @@ to outside of it, thereby reducing multiple DMA writes to only one.
 Update 1 Jul 2019: Tests on openwrt-master showed no performance increase, but in fact decreased slightly probably due to addition of some simple instructions and proved that (at least that particular) DMA write has no penalty.
 
 ***
-### Increase NAPI poll weight from current 16
+### Increase NAPI poll weight from current 16 [NFA]
 The increasing overhead of latest kernel code mean that softirq rate can be reduced to lessen interrupts on CPU. Weight can be increased to 32 or 64 that are common in other drivers.
 
+Update 19 Oct 2020: Opinions are split whether increasing or decreasing weight is better. Decreased weight puts less pressure on d-cache, thereby increasing skb reuse and cache warmth. Increased weight reduces interrupt frequency at the cost of latency and memory usage, ergo the cache pressure.
+
 ***
-### Use build_skb()
+### Use build_skb() [NFA]
 The function build_skb() is used to increase cache-use efficiency by delaying skb initialization until just before packet processing. Between initialization and packet processing, the skb is still hot in the cache therefore increasing cache-use efficiency. Before build_skb() is used, memory buffer is used to store packet data.
 
 [https://git.sphere.ly/varun.chitre15/thunderzap_sprout/commit/e52fcb2462ac484e6dd6e68869536609f0216938](https://git.sphere.ly/varun.chitre15/thunderzap_sprout/commit/e52fcb2462ac484e6dd6e68869536609f0216938)
+
+Update 19 Oct 2020: Too much code to change for this chipset going into sunset.
