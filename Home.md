@@ -22,6 +22,7 @@ The BCM6333 was designed for the DSL era and couldn't keep up with modern 1Gbps 
 ### Possible routers to support
 * D-Link DSL-2640B ver. T1 (Board ID 96333W)  
 Note: I have 1 with ISP customised firmware. Unfortunately there's no firmware file online and attempts to backup the firmware from the flash chip failed. I've tried cfetool and ramdisk with no success. The dm command in the firmware's CFE crashes after dumping 1MB and I can't get any firmware (1703KB is the leanest I've gotten on v19.07) to boot in the RAM. Curiously the firmware, made in 2012, is much newer than the last SEA version in 2010. I have not wipe out the stock firmware to test OpenWrt but you guys out there can do it. Just feedback to me on what's not working.
+**Update 20201103**: I've been testing this device on ramdisk version of OpenWrt v14.07 "Barrier Breaker". Fortunately it doesn't differ much from other BCM6333 devices, except for almost all LEDs that run from the switch chip.
 ### Performance
 With PPPoE, VLAN, NAT, DHCP, DNS forwarding, default firewall configurations
 Speedtest.net - ~16/15 Mbps down/up. Relatively close to DSL max speed considering modern kernel overhead.
