@@ -4,7 +4,7 @@ Doable but requires kmod-ledtrig-netdev kernel module which adds on what I consi
 Because the RX/TX status is already wired, the only status to do is 'Link'. It shows whether WAN connection is established, thus a simple on/off state. Installing a kernel module for this trivial function seems counter productive.
 
 ***
-### Batch processing of network packets
+### Batch processing of network packets [PENDING]
 This feature is introduced in kernel v4.19 but until now (20190619 - kernel v5.2 in development) the bcm63xx_enet driver (and also almost all ethernet driver in upstream kernel source) does not have it. This will have to wait until 2020 when kernel v4.19 is used in OpenWrt. Seems easy to add.
 
 [https://lwn.net/Articles/763056/](https://lwn.net/Articles/763056/)
@@ -14,7 +14,7 @@ Update 1 Jul 2019: Attempts to do simple batching on kernel v4.14 by looping net
 Update 19 Oct 2020: Using OpenWrt-master on kernel v5.4 and a BCM6328 router, I'm able to have netif_receive_skb_list working nicely, noticeably reducing RX workload. Will integrate in the next OpenWrt stable version.
 
 ***
-### Bulk network packet transmission [BUSTED]
+### Bulk network packet transmission [DONE]
 Introduced in kernel v3.18. A bit of complexity because hardware (DMA) is involved and implementation is not uniform across different drivers. This function only activates when certain conditions are met, mainly when the TX in the kernel is swamped. For routing purpose, flow offload and RX batch processing creating higher TX pressure may trigger this. API: netdev_xmit_more()
 
 [https://lwn.net/Articles/615238/](https://lwn.net/Articles/615238/)
@@ -23,14 +23,18 @@ Introduced in kernel v3.18. A bit of complexity because hardware (DMA) is involv
 
 Update 17 Jun 2020: This requires BQL to be enabled in driver, which bcm63xx_enet isn't.
 
+Update 30 Nov 2020: I've submitted a PR to OpenWrt and enabled this feature in BCM6333. It's not earth-shattering because xmit_more rarely triggers. There is no reduction in performance with the extra code though.
+
 ***
 ### Change dev_kfree_skb() to dev_consume_skb_any() [NFA]
 when freeing skb's transmitted successfully. May not be implemented because it is only useful for debugging. It still wraps kfree_skb() internally and has an attribute indicating the skb being consumed or not.
 
 [https://patchwork.ozlabs.org/patch/297131/](https://patchwork.ozlabs.org/patch/297131/)
 
-### Added 19 Oct 2020: Change dev_kfree_skb() to napi_consume_skb() in TX path
+### Added 19 Oct 2020: Change dev_kfree_skb() to napi_consume_skb() in TX path [BUSTED]
 to take advantage of bulk free infrastructure. Probably can look into napi_alloc_skb for rx reclaim, not sure if fits into the function's usage description.
+
+Update 30 Nov 2020: No change in performance. Sometimes it might reduce performance by a bit.
 
 ***
 ### Generic Receive Offload (GRO) / Generic Segmentation Offload (GSO) support [Deprecated by netif_receive_skb_list() in v4.19][BUSTED]
@@ -55,9 +59,11 @@ The increasing overhead of latest kernel code mean that softirq rate can be redu
 Update 19 Oct 2020: Opinions are split whether increasing or decreasing weight is better. Decreased weight puts less pressure on d-cache, thereby increasing skb reuse and cache warmth. Increased weight reduces interrupt frequency at the cost of latency and memory usage, ergo the cache pressure.
 
 ***
-### Use build_skb() [NFA]
+### Use build_skb() [WIP]
 The function build_skb() is used to increase cache-use efficiency by delaying skb initialization until just before packet processing. Between initialization and packet processing, the skb is still hot in the cache therefore increasing cache-use efficiency. Before build_skb() is used, memory buffer is used to store packet data.
 
 [https://git.sphere.ly/varun.chitre15/thunderzap_sprout/commit/e52fcb2462ac484e6dd6e68869536609f0216938](https://git.sphere.ly/varun.chitre15/thunderzap_sprout/commit/e52fcb2462ac484e6dd6e68869536609f0216938)
 
 Update 19 Oct 2020: Too much code to change for this chipset going into sunset.
+
+Update 30 Nov 2020: I've changed the driver code to use build_skb. It's easier than I thought. However, there is no performance boost but a slight decrease. It needs to combine with NET_IP_ALIGN and netif_receive_skb_list() to outperform upstream code. Unfortunately, BCM6333 does not support NET_IP_ALIGN so this feature will probably be left out.
